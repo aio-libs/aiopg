@@ -55,8 +55,7 @@ Example
                     print(row.id, row.val)
 
 
-    loop = asyncio.get_event_loop()
-    loop.run_until_complete(go())
+    asyncio.run(go())
 
 So you can execute SQL query built by
 ``tbl.insert().values(val='abc')`` or ``tbl.select()`` expressions.

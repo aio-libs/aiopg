@@ -81,8 +81,7 @@ See example::
                         ret.append(row)
                     assert ret == [(1,)]
 
-    loop = asyncio.get_event_loop()
-    loop.run_until_complete(go())
+    asyncio.run(go())
 
 For documentation about connection and cursor methods/properties
 please go to psycopg docs: http://initd.org/psycopg/docs/
@@ -100,7 +99,8 @@ SQLAlchemy and aiopg
 :ref:`aiopg-core` provides core support for :term:`PostgreSQL` connections.
 
 We have found it to be very annoying to write raw SQL queries manually,
-so we introduce support for :term:`sqlalchemy` query builders::
+so we introduce support for :term:`sqlalchemy` query builders. The example
+assumes the table ``tbl`` has been created as shown in :ref:`aiopg-rpc`::
 
     import asyncio
     from aiopg.sa import create_engine
@@ -125,8 +125,7 @@ so we introduce support for :term:`sqlalchemy` query builders::
                     print(row.id, row.val)
 
 
-    loop = asyncio.get_event_loop()
-    loop.run_until_complete(go())
+    asyncio.run(go())
 
 We believe constructions like ``tbl.insert().values(val='abc')`` and
 ``tbl.select().where(tbl.c.val=='abc')`` to be very handy and
