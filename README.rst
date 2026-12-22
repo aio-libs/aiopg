@@ -32,8 +32,7 @@ Example
                     ret.append(row)
                 assert ret == [(1,)]
 
-    loop = asyncio.get_event_loop()
-    loop.run_until_complete(go())
+    asyncio.run(go())
 
 
 Example of SQLAlchemy optional integration
@@ -53,8 +52,7 @@ Example of SQLAlchemy optional integration
 
    async def create_table(engine):
        async with engine.acquire() as conn:
-           await conn.execute('DROP TABLE IF EXISTS tbl')
-           await conn.execute('''CREATE TABLE tbl (
+           await conn.execute('''CREATE TABLE IF NOT EXISTS tbl (
                                      id serial PRIMARY KEY,
                                      val varchar(255))''')
 
@@ -64,14 +62,14 @@ Example of SQLAlchemy optional integration
                                 host='127.0.0.1',
                                 password='passwd') as engine:
 
+           await create_table(engine)
            async with engine.acquire() as conn:
                await conn.execute(tbl.insert().values(val='abc'))
 
                async for row in conn.execute(tbl.select()):
                    print(row.id, row.val)
 
-   loop = asyncio.get_event_loop()
-   loop.run_until_complete(go())
+   asyncio.run(go())
 
 .. _PostgreSQL: http://www.postgresql.org/
 .. _asyncio: https://docs.python.org/3/library/asyncio.html
